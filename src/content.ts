@@ -171,14 +171,14 @@ export const specSheet: SpecItem[] = [
   },
 ];
 
-/** Stores the supported client profiles and their emulated versions. */
+/** Stores supported client profiles and fallback versions for the static homepage. */
 export const clients: Client[] = [
   { name: 'uTorrent', version: '3.6.0', icon: 'utorrent' },
   { name: 'qBittorrent', version: '5.3.1', icon: 'qbittorrent' },
-  { name: 'Transmission', version: '4.1.4', icon: 'transmission' },
+  { name: 'Transmission', version: '4.1.5', icon: 'transmission' },
   { name: 'Deluge', version: '2.2.0', icon: 'deluge' },
   { name: 'BitTorrent', version: '7.11.0', icon: 'bittorrent' },
-  { name: 'rTorrent', version: '0.16.28', icon: 'rtorrent' },
+  { name: 'rTorrent', version: '0.16.29', icon: 'rtorrent' },
 ];
 
 /** Stores the product walkthrough link and its chapter summary. */

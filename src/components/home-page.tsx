@@ -3,6 +3,7 @@
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 
+import { fetchClientVersions } from '../client-versions';
 import {
   brandIconPath,
   clients,
@@ -61,11 +62,18 @@ function ThemeScreenshot({
 /** Renders the fully static homepage as a small client component for hydration features. */
 export function HomePage(): JSX.Element {
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [profiles, setProfiles] = useState(clients);
   const [releaseLabel, setReleaseLabel] = useState(DEFAULT_RELEASE_LABEL);
   const [releaseLinks, setReleaseLinks] = useState<Partial<Record<ReleaseTarget, string>>>({});
 
   useEffect(() => {
     let cancelled = false;
+
+    void fetchClientVersions().then((updatedProfiles) => {
+      if (!cancelled) {
+        setProfiles(updatedProfiles);
+      }
+    });
 
     void (async () => {
       const release = await fetchLatestRelease();
@@ -208,7 +216,7 @@ export function HomePage(): JSX.Element {
             <p className="client-band-note">Six profiles, each with the version string trackers expect.</p>
           </div>
           <ul className="client-list">
-            {clients.map((client) => (
+            {profiles.map((client) => (
               <li className="client-item" key={client.name}>
                 <span className="client-mark">
                   <ClientIcon name={client.icon} className="client-icon" />
